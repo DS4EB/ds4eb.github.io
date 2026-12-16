@@ -23,7 +23,8 @@ We accept applications from Master's and PhD students in environmental sciences,
 The number of participants is **limited** to 25 students.
 
 ::: callout-important
-**Currently, applications are open for all students until 08th May 2026.**
+**Charles University students can apply now via SIS (see below).**
+Applications for students from other universities will open in spring 2027 and will be announced on this page.
 :::
 
 There are 2 categories of participants:
@@ -41,30 +42,23 @@ If you are a student of either of the two hosting universities, you should sign 
 ::: callout-warning
 ### Information for Charles University students 
 
-Here, how you can currently get in as a student from Charles University:
+Here, how you can get in as a student from Charles University in 2027:
 
-** 1) SIS Course Registration**
-
-  * The best route is via the SIS course [MB120C28: Science School on Quantitative  Ecology](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120C28).
-  
-  * ‼️**Please note that all slots in SIS are currently filled** - but don't worry! You can still register and be placed on the waiting list. If want to do so, please send email to ssoqe@natur.cuni.cz (with your name in the subject).
-
-**2) Wildcard Application**
-
-  * You can also apply as a "*wildcard*" (i.e. [student from another university](/About/registration.qmd#students-from-other-universities-(🌍))). Just follow the instructions below. Applications are open until **8 May 2026**, and the selection committee will review all wildcard applications in May.
-
-To maximise your chances, we recommend doing both!
+1.  Enrol in the SIS course [MB120C28: Science School on Quantitative Ecology](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120C28) (max. 20 students).
+2.  During the summer semester, we will run a selection among the enrolled students; details will follow by email.
+3.  We will select **8 participants** and let everyone know the result.
+4.  Students who are not selected will not attend the workshop and will not receive credits for the course. You do not need to cancel the course in SIS.
 
 :::
 
 ## 2. Students from other universities - *wildcard* (🌍)
 
 
-Register via our [application form](https://forms.gle/JTtG5f7kTymCepDfA) until **Friday, 08.05.2026**
+Applications for the 2027 school will open in **spring 2027**. The application form and deadline will be posted here.
 
-There is a limited number of places for students from other universities. 
+There is a limited number of places for students from other universities.
 
-A successful registration will be confirmed by an automatic copy of the filled form to your stated email address. This confirmation **is no acception**. The selection of participants will be done by the organizing committee. Please do not expect a response on your application status during May.  
+A successful registration will be confirmed by an automatic copy of the filled form to your stated email address. This confirmation **is no acception**. The selection of participants will be done by the organizing committee. Please do not expect a response on your application status until the application deadline has passed.
 
 In case of urgent questions, please contact: ssoqe@natur.cuni.cz (with your name in the subject).
 
