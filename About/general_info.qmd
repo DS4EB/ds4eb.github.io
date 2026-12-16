@@ -52,10 +52,6 @@ Additional Topics We Might Cover:
 The participation in science school is free of charge. In addtion, the organisers expect that we should be able to partly/fully cover expences for accommodation, lectures, main meals, and materials. Costs for travelling need to be covered by the applicant. However, the organisers may be able to reimburse some travel expenses.
 :::
 
-## Funding
-
-The Science School of Quantitative Ecology 2026 have applied for funding from the The [Bavarian-Czech Academic Agency (TBHA)](https://www.btha.cz/en/)
-
 ```{r}
 #| label: R-setup
 #| include: false
@@ -66,10 +62,4 @@ knitr::opts_chunk$set(
   fig.align = "center",
   out.width = "100%"
 )
-```
-
-```{r}
-#| label: logo-BTHA
-#| echo: FALSE
-knitr::include_graphics("https://www.btha.cz/images/logo/logo-full-583x100px-01.png")
 ```
