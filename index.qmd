@@ -9,11 +9,11 @@ editor:
 ---
 
 ::: callout-warning
-## Gerenal Information for 2026 School
+## General Information for 2027 School
 
-📅*Date:* **14.09.2026 - 19.09.2026** (Monday to Saturday)
+📅*Date:* **13.09.2027 - 18.09.2027** (Monday to Saturday)
 
-🗺️*Location:* Wallenfels, **Germany**
+🗺️*Location:* Mariánské Lázně, **Czech Republic**
 
 👥*Who can apply:* **Master and PhD students** of ecology or a field closely related to ecology
 :::

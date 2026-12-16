@@ -22,14 +22,14 @@ website:
     title: SSoQE
     search: true
     left:
-      - text: "About the Workshop 2026🎓"
+      - text: "About the Workshop 2027🎓"
         menu:
           - text: General Information📄
             href: About/general_info.qmd
           - text: Program📅
             href: About/program.qmd
           - text: Logistics🏕️
-            href: About/logistics_de.qmd
+            href: About/logistics_cz.qmd
           - text: Registration📝
             href: About/registration.qmd
           - text: Pre-arrival technical setup🖥️
