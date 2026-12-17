@@ -219,7 +219,7 @@ Each lesson will be distributed as a published GitHub Release. The DS4EB script 
 
 ### Sign in to GitHub first 🔑
 
-All lesson materials are public, so you do not need to request access. The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R, set up in [Sign in securely](#sign-in-securely). It also works without a credential, but GitHub then allows only 60 requests per hour from one internet connection, a limit that participants sharing a network can reach together.
+All lesson materials are public, so you do not need to request access. The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R, set up in [Sign in securely](#sign-in-securely). It also works without a credential, but GitHub then allows only 60 requests per hour from one internet connection, and one run of the downloader needs about 40, so a second run or a shared network quickly reaches the limit. The preparation step in Section 6 also reports a missing credential as `FAIL`, so sign in before you start.
 
 If a lesson reports `FAIL`, open that repository's **Releases** page in your browser, find the most recently published full release whose tag contains `ds4eb-2027`, download its course-material archive or source ZIP, and extract it inside `materials_dir`. The later `prepare_ds4eb(materials_dir)` step will discover it there.
 
