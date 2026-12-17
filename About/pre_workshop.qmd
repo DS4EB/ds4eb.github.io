@@ -1,11 +1,11 @@
 ---
 title: "Pre-arrival technical setup 🧰"
-description: "Prepare and verify your computer before SSoQE 2026."
+description: "Prepare and verify your computer before DS4EB 2027."
 toc: true
 toc-depth: 2
 ---
 
-Please complete this setup **before travelling to SSoQE 2026**. No previous experience with R, Python, Git, or a command-line shell is assumed on this page. The first Tuesday lesson does assume that the setup has been completed. If one of the final checks fails, send us the report before the school so that we can help.
+Please complete this setup **before travelling to DS4EB 2027**. No previous experience with R, Python, Git, or a command-line shell is assumed on this page. The first Tuesday lesson does assume that the setup has been completed. If one of the final checks fails, send us the report before the school so that we can help.
 
 ::: {.callout-tip icon="true"}
 ## Pack your digital field kit 🌿
@@ -20,8 +20,8 @@ Think of this page as packing for fieldwork—but for your computer. Work throug
 - [ ] 🛠️ Install Quarto and, on Windows, the Rtools version matching R 4.5.
 - [ ] 🌱 Install Git, create a GitHub account, and sign in through a browser flow.
 - [ ] 🐍 Install Python 3.10–3.14, connect it to RStudio, and install CPU PyTorch.
-- [ ] 📥 Use the SSoQE script to download the latest 2026 lesson releases.
-- [ ] 📦 Run the SSoQE preparation checks and keep the final report.
+- [ ] 📥 Use the DS4EB script to download the latest 2027 lesson releases.
+- [ ] 📦 Run the DS4EB preparation checks and keep the final report.
 - [ ] ✅ Complete the manual final checks at the bottom of this page.
 
 ## 1. Meet the shell and Terminal 🐚
@@ -49,7 +49,7 @@ ls
 `pwd` prints the folder in which the shell is currently working. `ls` lists its contents. To move into another folder, use `cd` followed by its path. Put quotation marks around a path containing spaces:
 
 ```powershell
-cd "Documents/SSoQE-2026"
+cd "Documents/DS4EB-2027"
 ```
 
 Press the Up arrow to recall the previous command. Press Ctrl+C to stop a command that is still running. Read a command before pasting it: do not run commands you do not understand, especially commands that delete files or request administrator access.
@@ -74,7 +74,7 @@ If the shell says that a command is not recognized or not found, the program is 
 
 Install **R 4.5.x** from [CRAN](https://cran.r-project.org/), then install [RStudio Desktop](https://posit.co/download/rstudio-desktop/). R is the language; RStudio is the interface in which we will write and run R code. The [RStudio user guide](https://docs.posit.co/ide/user/) is the authoritative reference if installation or first launch behaves unexpectedly.
 
-Install [Quarto](https://quarto.org/docs/get-started/). Quarto is separate from RStudio and is used to render several SSoQE presentations, exercises, and reports.
+Install [Quarto](https://quarto.org/docs/get-started/). Quarto is separate from RStudio and is used to render several DS4EB presentations, exercises, and reports.
 
 Windows participants should also install the [Rtools release matching R 4.5](https://cran.r-project.org/bin/windows/Rtools/). macOS and Linux users do not install Rtools; use the platform-specific build tools described by CRAN only if the preparation report says they are needed.
 
@@ -128,7 +128,7 @@ The last two commands should print the identity you entered. They do not change 
 
 ### Check Git from R with `{usethis}` 🔎
 
-The SSoQE preparation script installs `{usethis}`. After completing Section 6, return to this check and run the following in the R Console:
+The DS4EB preparation script installs `{usethis}`. After completing Section 6, return to this check and run the following in the R Console:
 
 ```r
 usethis::git_sitrep()
@@ -184,7 +184,7 @@ gh::gh_whoami()
 
 ## 4. Python, RStudio, and CPU PyTorch 🐍
 
-Install a 64-bit Python version from **3.10 through 3.14** using the official [Python downloads](https://www.python.org/downloads/). During a Windows installation, enable the option that adds Python to `PATH`. A GPU is not required for SSoQE.
+Install a 64-bit Python version from **3.10 through 3.14** using the official [Python downloads](https://www.python.org/downloads/). During a Windows installation, enable the option that adds Python to `PATH`. A GPU is not required for DS4EB.
 
 The [Posit guide to Python in RStudio](https://docs.posit.co/ide/user/ide/guide/environments/py/python.html) explains that RStudio connects to Python through the R package `reticulate`. It also explains how RStudio discovers Python installations and environments.
 
@@ -194,7 +194,7 @@ After installing Python, restart RStudio and open **Tools → Global Options →
 python --version
 ```
 
-On Windows, try `py -3 --version` if `python --version` is not found. The SSoQE preparation script installs `reticulate`; after that, this R Console command shows the interpreter R will use:
+On Windows, try `py -3 --version` if `python --version` is not found. The DS4EB preparation script installs `reticulate`; after that, this R Console command shows the interpreter R will use:
 
 ```r
 reticulate::py_config()
@@ -213,45 +213,45 @@ python -c "import torch; print(torch.__version__); print(torch.rand(2, 2))"
 
 The second command should print a PyTorch version and a small two-by-two tensor. On Windows, replace `python` with `py -3` in both commands if necessary.
 
-## 5. Download the latest SSoQE 2026 lesson releases 📥
+## 5. Download the latest DS4EB 2027 lesson releases 📥
 
-Each lesson will be distributed as a published GitHub Release. The SSoQE script contains the authoritative list of the 18 scheduled lesson repositories. For each repository, it downloads the most recently published full release whose case-sensitive tag contains `ssoqe-2026`. Tags such as `ssoqe-2026-v1` and `course-ssoqe-2026-final` match; release titles do not affect selection. Drafts, prereleases, differently capitalized tags, and releases for other years are not selected.
+Each lesson will be distributed as a published GitHub Release. The DS4EB script contains the authoritative list of the 18 scheduled lesson repositories. For each repository, it downloads the most recently published full release whose case-sensitive tag contains `ds4eb-2027`. Tags such as `ds4eb-2027-v1` and `course-ds4eb-2027-final` match; release titles do not affect selection. Drafts, prereleases, differently capitalized tags, and releases for other years are not selected.
 
 ### Check access to private repositories first 🔒
 
 Some materials may be private while they are being prepared. Request and confirm access **before running the downloader**:
 
-1. Go to the [SSoQE access discussion](https://github.com/orgs/SSoQE/discussions/28) and comment with your GitHub username.
+1. Go to the [DS4EB access discussion](https://github.com/orgs/DS4EB/discussions/28) and comment with your GitHub username.
 2. Wait for the organisers to grant access, then accept the invitation sent by GitHub.
 3. Sign in to GitHub in your browser and confirm that you can open the private repository.
 
-The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R. Public repositories work without a token, but private lessons can be queried and downloaded only after `gh::gh_whoami()` succeeds and the reported account has repository access. If a private lesson still reports `FAIL`, confirm your invitation and credentials. As a fallback, open that repository's **Releases** page while signed in, find the most recently published full release whose tag contains `ssoqe-2026`, download its course-material archive or source ZIP, and extract it inside `materials_dir`. The later `prepare_ssoqe(materials_dir)` step will discover it there.
+The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R. Public repositories work without a token, but private lessons can be queried and downloaded only after `gh::gh_whoami()` succeeds and the reported account has repository access. If a private lesson still reports `FAIL`, confirm your invitation and credentials. As a fallback, open that repository's **Releases** page while signed in, find the most recently published full release whose tag contains `ds4eb-2027`, download its course-material archive or source ZIP, and extract it inside `materials_dir`. The later `prepare_ds4eb(materials_dir)` step will discover it there.
 
 Do not send passwords, authentication codes, or access tokens to the organisers or post them in a Discussion.
 
-First download [`prepare_ssoqe.R`](../R/prepare_ssoqe.R) to a location you can find, such as Downloads. Open RStudio, run the following line in the R Console, and select the downloaded script in the file chooser:
+First download [`prepare_ds4eb.R`](../R/prepare_ds4eb.R) to a location you can find, such as Downloads. Open RStudio, run the following line in the R Console, and select the downloaded script in the file chooser:
 
 ```r
 source(file.choose())
 ```
 
-Choose where the lesson materials should live. This cross-platform example creates `SSoQE-2026` inside your home folder:
+Choose where the lesson materials should live. This cross-platform example creates `DS4EB-2027` inside your home folder:
 
 ```r
 materials_dir <- 
   file.path(
     path.expand("~"),
-    "SSoQE-2026"
+    "DS4EB-2027"
   )
 ```
 
 Inspect the lesson list and perform a dry run. A dry run reports planned work without using the network or creating files:
 
 ```r
-ssoqe_lesson_manifest()
+ds4eb_lesson_manifest()
 
 download_report <- 
-  download_ssoqe_materials(
+  download_ds4eb_materials(
     materials_dir,
     dry_run = TRUE
   )
@@ -261,12 +261,12 @@ When the list looks correct, download the materials:
 
 ```r
 download_report <- 
-  download_ssoqe_materials(materials_dir)
+  download_ds4eb_materials(materials_dir)
 ```
 
-The downloader derives the release year from your computer's current system date, so no yearly code change is required. On this 2026 page, the expected token is `ssoqe-2026`; an organiser can still request another year explicitly with an argument such as `year = 2027`.
+The downloader derives the release year from your computer's current system date, so no yearly code change is required. On this 2027 page, the expected token is `ds4eb-2027`; an organiser can still request another year explicitly with an argument such as `year = 2028`.
 
-The downloader queries GitHub's release list, using your R credential when one is available. It validates archive paths before extraction and places each release in a versioned folder such as `SSoQE-Our_Way_of_R_and_Reproducibility-ssoqe-2026-v2`. It never overwrites or deletes an existing folder. The file `ssoqe-active-releases.csv` records which automatically downloaded folder is current for each lesson. If a teacher publishes a newer matching release, rerun the downloader: it keeps the older folder but makes the new one active, and the preparation step ignores inactive copies.
+The downloader queries GitHub's release list, using your R credential when one is available. It validates archive paths before extraction and places each release in a versioned folder such as `SSoQE-Our_Way_of_R_and_Reproducibility-ds4eb-2027-v2`. It never overwrites or deletes an existing folder. The file `ds4eb-active-releases.csv` records which automatically downloaded folder is current for each lesson. If a teacher publishes a newer matching release, rerun the downloader: it keeps the older folder but makes the new one active, and the preparation step ignores inactive copies.
 
 `LESSON_NOT_AVAILABLE` is accompanied by the message "There is no lesson data to download yet." It means that the repository is reachable with your current access but the teacher has not yet published a matching full release. This is not a technical failure; rerun the downloader later. `FAIL` is reserved for problems such as an inaccessible repository, network error, invalid release metadata, or unsafe archive. In both cases, the downloader continues with the remaining lessons and never substitutes material from another year.
 
@@ -275,7 +275,7 @@ Save the report if any row says `FAIL` or `LESSON_NOT_AVAILABLE`:
 ```r
 utils::write.csv(
   download_report,
-  file.path(materials_dir, "ssoqe-download-report.csv"),
+  file.path(materials_dir, "ds4eb-download-report.csv"),
   row.names = FALSE
 )
 ```
@@ -288,14 +288,14 @@ Start with a dry run in the R Console:
 
 ```r
 report <- 
-  prepare_ssoqe(
+  prepare_ds4eb(
     materials_dir = materials_dir,
     dry_run = TRUE
   )
 
 # When the dry run looks correct:
 report <- 
-  prepare_ssoqe(materials_dir)
+  prepare_ds4eb(materials_dir)
 ```
 
 The script checks required software and Git identity, installs missing packages from their documented source, discovers current downloaded projects with `renv.lock`, and restores each project in an isolated R process. It records `PASS`, `FAIL`, `WARN`, `SKIP`, `DRY-RUN`, or `LESSON_NOT_AVAILABLE` as appropriate, continues after a failure or unavailable lesson, skips work already completed, and verifies that restoration did not change any lockfile.
@@ -305,7 +305,7 @@ Running the script again is safe. Already installed packages and synchronized pr
 ```r
 utils::write.csv(
   report,
-  file.path(materials_dir, "ssoqe-preflight-report.csv"),
+  file.path(materials_dir, "ds4eb-preflight-report.csv"),
   row.names = FALSE
 )
 ```
@@ -317,7 +317,7 @@ The manifest was assembled from direct package use in the active 2026 programme 
 Inspect the self-contained manifest after sourcing the script:
 
 ```r
-ssoqe_package_manifest()
+ds4eb_package_manifest()
 ```
 
 ## 7. Final verification ✅
@@ -339,13 +339,13 @@ Before travelling, confirm all of the following:
 
 If you encounter problems, please ask before travelling:
 
-1. Rerun `download_ssoqe_materials(..., dry_run = TRUE)` or `prepare_ssoqe(..., dry_run = TRUE)` and copy the failing rows.
+1. Rerun `download_ds4eb_materials(..., dry_run = TRUE)` or `prepare_ds4eb(..., dry_run = TRUE)` and copy the failing rows.
 2. Record your operating system, R version, and the exact error message.
-3. Search or ask in the [SSoQE questions forum](https://github.com/orgs/SSoQE/discussions/categories/questions).
+3. Search or ask in the [DS4EB questions forum](https://github.com/orgs/DS4EB/discussions/categories/questions).
 4. Include what you tried and which step of this page you reached, but never include passwords, authentication codes, or access tokens.
 
 We would much rather troubleshoot before the school than spend the first practical session installing software.
 
 Common fixes are to restart RStudio after installing R, Quarto, Git, or Python; check whether you typed a shell command into the Terminal rather than the R Console; avoid cloud-synchronized folders when they cause file-locking errors; and check that security software has not blocked the programs. Do not delete `renv.lock`, edit it by hand, or replace a lesson's project library with the global package library.
 
-**See you at SSoQE 2026!** 🎉
+**See you at DS4EB 2027!** 🎉

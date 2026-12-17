@@ -1,17 +1,18 @@
 project:
   type: website
   output-dir: docs
+  pre-render: R/build_participant_script.R
   resources:
-    - R/prepare_ssoqe.R
+    - R/prepare_ds4eb.R
 
 website:
-  title: "Science School of Quantitative Ecology"
+  title: "Data Science for Ecology and Biodiversity"
   
   page-footer:
     right: "This page is built by Ondřej Mottl with ❤️ and [Quarto](https://quarto.org/)."
   
-  site-url: https://ssoqe.github.io/SSoQE_website/
-  repo-url: https://github.com/SSoQE/SSoQE_website
+  site-url: https://ds4eb.github.io/
+  repo-url: https://github.com/DS4EB/ds4eb.github.io
   repo-actions: source
   
   image: photos/SSOQE_logo3.png
@@ -19,7 +20,7 @@ website:
   back-to-top-navigation: true
   
   navbar:
-    title: SSoQE
+    title: DS4EB
     search: true
     left:
       - text: "About the Workshop 2027🎓"
@@ -47,7 +48,7 @@ website:
         
     tools:
       - icon: github
-        href: https://github.com/SSoQE/SSoQE_website
+        href: https://github.com/DS4EB/ds4eb.github.io
 
 format:
   html:

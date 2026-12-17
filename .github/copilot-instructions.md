@@ -1,7 +1,8 @@
 # Copilot instructions for this repository
 
 ## Project context
-- This repository is the source for a Quarto website for the Science School on Quantitative Ecology.
+- This repository is the source for a Quarto website for Data Science for Ecology and Biodiversity (DS4EB), formerly the Science School on Quantitative Ecology (SSoQE).
+- Pages under Previous/ describe past editions and keep the name the school had at the time.
 - Main source files live at the repository root and in the About/ and Previous/ folders.
 - The published site is generated into the docs/ folder; do not hand-edit generated HTML files there.
 

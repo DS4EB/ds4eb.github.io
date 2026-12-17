@@ -1,5 +1,6 @@
 ---
-title: "Science School on Quantitative Ecology"
+title: "Data Science for Ecology and Biodiversity (DS4EB)"
+subtitle: "Formerly the Science School on Quantitative Ecology (SSoQE)"
 date: 2024/04/10
 date-format: long
 date-modified: last-modified
@@ -29,7 +30,7 @@ editor:
 🌍In today's world, the ability to navigate and analyze large, open-access datasets is not just an advantage—it's essential.
 Whether you're aiming to excel in your academic journey or carve out a successful career in ecology, mastery of quantitative methods is key.
 
-🎓Since 2024, [Charles University in Prague](https://cuni.cz/UKEN-1.html) (CZ) and the [University of Bayreuth](https://www.uni-bayreuth.de/en) (GER) have been teaming up to run the **Science School in Quantitative Ecology**.
+🎓Since 2024, [Charles University in Prague](https://cuni.cz/UKEN-1.html) (CZ) and the [University of Bayreuth](https://www.uni-bayreuth.de/en) (GER) have been teaming up to run **Data Science for Ecology and Biodiversity (DS4EB)**, known until 2026 as the Science School on Quantitative Ecology (SSoQE).
 This program is tailored for both Master’s and PhD students eager to advance their skills in data analysis and ecological research.
 
 🌱You’ve found the official hub for all things related to the school.
