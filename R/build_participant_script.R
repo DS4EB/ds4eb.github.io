@@ -22,7 +22,7 @@
 #----------------------------------------------------------#
 
 source(
-  file = here::here("R", "Build_tools", "build_participant_script_text.R")
+  file = here::here("R", "Build_tools", "load_participant_script_text.R")
 )
 
 vec_header <-
@@ -43,7 +43,7 @@ vec_header <-
 #----------------------------------------------------------#
 
 vec_script <-
-  build_participant_script_text(
+  load_participant_script_text(
     dir_functions = here::here("R", "functions"),
     vec_header = vec_header
   )
@@ -54,9 +54,17 @@ invisible(parse(text = vec_script))
 path_script <-
   here::here("R", "prepare_ds4eb.R")
 
+# Binary mode keeps LF line endings on Windows
 con_script <-
-  file(description = path_script, open = "wb")
+  file(
+    description = path_script,
+    open = "wb"
+  )
 
-writeLines(text = vec_script, con = con_script, sep = "\n")
+writeLines(
+  text = vec_script,
+  con = con_script,
+  sep = "\n"
+)
 
 close(con = con_script)

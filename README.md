@@ -47,6 +47,19 @@ quarto render
 
 The Quarto project writes the rendered website to `docs/`. Review the render log and inspect navigation, links, images, accessibility, and responsive layout before publishing any change.
 
+Rendering runs `R/build_participant_script.R` first, so it needs R with the packages `{here}`, `{assertthat}`, `{purrr}` and `{stringr}`. Pages that run R code also use `{knitr}` and `{rmarkdown}`.
+
+## 🧪 Tests
+
+From the repository root:
+
+```powershell
+Rscript R/tests/test_prepare_ds4eb.R
+Rscript -e "testthat::test_dir('R/tests', filter = 'load_participant_script_text')"
+```
+
+The first script tests the generated participant script, the file participants actually download, so the participant functions in `R/functions/` have no test file each. The second runs the `{testthat}` tests of the maintainer build functions in `R/Build_tools/`; `R/tests/helper-load_build_tools.R` loads those functions first.
+
 ## 📦 Annual lesson release contract
 
 The participant downloader derives the current year from the computer's system date and selects the most recently published full release whose case-sensitive tag contains that annual token. For 2027, the token is `ds4eb-2027`; valid examples include `ds4eb-2027-v1` and `course-ds4eb-2027-final`. The downloader, `R/prepare_ds4eb.R`, queries the lesson repositories in the `DS4EB` GitHub organisation; the repositories keep their `SSoQE-<Topic>` names. The release title and suffix do not control selection. An explicit `year` argument can select a different year when needed.

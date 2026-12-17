@@ -221,7 +221,7 @@ Each lesson will be distributed as a published GitHub Release. The DS4EB script 
 
 Some materials may be private while they are being prepared. Request and confirm access **before running the downloader**:
 
-1. Go to the [DS4EB access discussion](https://github.com/orgs/DS4EB/discussions/28) and comment with your GitHub username.
+1. Go to the [DS4EB forum](https://github.com/orgs/DS4EB/discussions), open the pinned discussion on access to materials for 2027 participants, and comment with your GitHub username.
 2. Wait for the organisers to grant access, then accept the invitation sent by GitHub.
 3. Sign in to GitHub in your browser and confirm that you can open the private repository.
 

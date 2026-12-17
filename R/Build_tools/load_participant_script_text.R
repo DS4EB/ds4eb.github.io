@@ -1,7 +1,8 @@
-#' @title Build the text of the participant preparation script
+#' @title Load the text of the participant preparation script
 #' @description
-#' Combine a header and every function file in a folder into the lines of
-#' one self-contained R script, which participants download and source.
+#' Read every function file in a folder and combine it with a header into
+#' the lines of one self-contained R script, which participants download
+#' and source. Nothing is written to disk.
 #' @param dir_functions
 #' Character scalar. Existing folder holding one `.R` file per function.
 #' Only files directly in this folder are used, not subfolders.
@@ -12,7 +13,7 @@
 #' lines of each function file, files in C-locale order of their names and
 #' separated by one blank line. Each file's own trailing blank lines are
 #' dropped so the spacing stays uniform.
-build_participant_script_text <- function(
+load_participant_script_text <- function(
   dir_functions,
   vec_header
 ) {
@@ -50,7 +51,11 @@ build_participant_script_text <- function(
     vec_files_sorted |>
     purrr::map(
       .f = ~ {
-        vec_lines <- readLines(con = .x, warn = FALSE)
+        vec_lines <-
+          readLines(
+            con = .x,
+            warn = FALSE
+          )
 
         vec_non_blank <-
           which(nzchar(stringr::str_trim(string = vec_lines)))

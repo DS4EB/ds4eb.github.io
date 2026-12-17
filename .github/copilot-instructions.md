@@ -5,6 +5,8 @@
 - Pages under Previous/ describe past editions and keep the name the school had at the time.
 - Main source files live at the repository root and in the About/ and Previous/ folders.
 - The published site is generated into the docs/ folder; do not hand-edit generated HTML files there.
+- R/prepare_ds4eb.R, the participant preparation script, is generated from R/functions/ (one function per file) by R/build_participant_script.R before every render; do not edit it by hand. Participant functions use base R only.
+- Lesson releases for the downloader are tagged with `ds4eb-<year>` (for example `ds4eb-2027-v1`); the lesson repositories live in the DS4EB GitHub organisation and keep their `SSoQE-<Topic>` names.
 
 ## Editing expectations
 - Prefer small, targeted changes that preserve the existing structure and tone of the site.
