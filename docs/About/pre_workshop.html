@@ -320,7 +320,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>After installing Git, create a free account at <a href="https://github.com/signup">GitHub.com</a>. Do not continue until you can sign in to the account in your browser: the account is needed to request private-material access and participate in the collaboration exercises.</p>
+<p>After installing Git, create a free account at <a href="https://github.com/signup">GitHub.com</a>. Do not continue until you can sign in to the account in your browser: the account is needed for the collaboration exercises, and signing in with it lets the downloader query GitHub reliably.</p>
 <p>Choose a professional username that you will be comfortable using in scientific work. Add an email address you can access and verify it when GitHub sends the confirmation message. An institutional email can also make you eligible for <a href="https://education.github.com/">GitHub Education</a>.</p>
 </div>
 </div>
@@ -350,7 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="sign-in-securely" class="level3">
 <h3 class="anchored" data-anchor-id="sign-in-securely">Sign in securely 🔐</h3>
-<p>GitHub requires authentication for private repositories and for operations such as pushing changes. Your GitHub website password cannot be used as the password for HTTPS Git operations. There are two supported routes; use the browser-managed route first, then create a PAT if the R checks show that one is still needed.</p>
+<p>GitHub requires authentication for operations such as pushing changes, and the lesson downloader works more reliably when R is signed in. Your GitHub website password cannot be used as the password for HTTPS Git operations. There are two supported routes; use the browser-managed route first, then create a PAT if the R checks show that one is still needed.</p>
 <section id="route-a-browser-managed-credentials" class="level4">
 <h4 class="anchored" data-anchor-id="route-a-browser-managed-credentials">Route A: browser-managed credentials 🌐</h4>
 <p>GitHub recommends GitHub CLI or Git Credential Manager for remembering HTTPS credentials. Current Git for Windows includes Git Credential Manager; it opens a browser login when an authenticated Git operation is first required. GitHub CLI provides a similar browser flow through <code>gh auth login</code> and can configure Git to use its credential helper. When one of these helpers supplies a credential to Git <strong>and</strong> <code>gh::gh_whoami()</code> succeeds, you do not need to create or paste a PAT manually.</p>
@@ -390,15 +390,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="download-the-latest-ds4eb-2027-lesson-releases" class="level2">
 <h2 class="anchored" data-anchor-id="download-the-latest-ds4eb-2027-lesson-releases">5. Download the latest DS4EB 2027 lesson releases 📥</h2>
 <p>Each lesson will be distributed as a published GitHub Release. The DS4EB script contains the authoritative list of the 18 scheduled lesson repositories. For each repository, it downloads the most recently published full release whose case-sensitive tag contains <code>ds4eb-2027</code>. Tags such as <code>ds4eb-2027-v1</code> and <code>course-ds4eb-2027-final</code> match; release titles do not affect selection. Drafts, prereleases, differently capitalized tags, and releases for other years are not selected.</p>
-<section id="check-access-to-private-repositories-first" class="level3">
-<h3 class="anchored" data-anchor-id="check-access-to-private-repositories-first">Check access to private repositories first 🔒</h3>
-<p>Some materials may be private while they are being prepared. Request and confirm access <strong>before running the downloader</strong>:</p>
-<ol type="1">
-<li>Go to the <a href="https://github.com/orgs/DS4EB/discussions">DS4EB forum</a>, open the pinned discussion on access to materials for 2027 participants, and comment with your GitHub username.</li>
-<li>Wait for the organisers to grant access, then accept the invitation sent by GitHub.</li>
-<li>Sign in to GitHub in your browser and confirm that you can open the private repository.</li>
-</ol>
-<p>The downloader installs the <code>{gh}</code> package if needed and uses the GitHub credential available to R. Public repositories work without a token, but private lessons can be queried and downloaded only after <code>gh::gh_whoami()</code> succeeds and the reported account has repository access. If a private lesson still reports <code>FAIL</code>, confirm your invitation and credentials. As a fallback, open that repository’s <strong>Releases</strong> page while signed in, find the most recently published full release whose tag contains <code>ds4eb-2027</code>, download its course-material archive or source ZIP, and extract it inside <code>materials_dir</code>. The later <code>prepare_ds4eb(materials_dir)</code> step will discover it there.</p>
+<section id="sign-in-to-github-first" class="level3">
+<h3 class="anchored" data-anchor-id="sign-in-to-github-first">Sign in to GitHub first 🔑</h3>
+<p>All lesson materials are public, so you do not need to request access. The downloader installs the <code>{gh}</code> package if needed and uses the GitHub credential available to R, set up in <a href="#sign-in-securely">Sign in securely</a>. It also works without a credential, but GitHub then allows only 60 requests per hour from one internet connection, and one run of the downloader needs about 40, so a second run or a shared network quickly reaches the limit. The preparation step in Section 6 also reports a missing credential as <code>FAIL</code>, so sign in before you start.</p>
+<p>If a lesson reports <code>FAIL</code>, open that repository’s <strong>Releases</strong> page in your browser, find the most recently published full release whose tag contains <code>ds4eb-2027</code>, download its course-material archive or source ZIP, and extract it inside <code>materials_dir</code>. The later <code>prepare_ds4eb(materials_dir)</code> step will discover it there.</p>
 <p>Do not send passwords, authentication codes, or access tokens to the organisers or post them in a Discussion.</p>
 <p>First download <a href="../R/prepare_ds4eb.R"><code>prepare_ds4eb.R</code></a> to a location you can find, such as Downloads. Open RStudio, run the following line in the R Console, and select the downloaded script in the file chooser:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">file.choose</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

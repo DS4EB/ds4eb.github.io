@@ -101,7 +101,7 @@ git --version
 ::: {.callout-important}
 ## Required: create your GitHub account now 🪪
 
-After installing Git, create a free account at [GitHub.com](https://github.com/signup). Do not continue until you can sign in to the account in your browser: the account is needed to request private-material access and participate in the collaboration exercises.
+After installing Git, create a free account at [GitHub.com](https://github.com/signup). Do not continue until you can sign in to the account in your browser: the account is needed for the collaboration exercises, and signing in with it lets the downloader query GitHub reliably.
 
 Choose a professional username that you will be comfortable using in scientific work. Add an email address you can access and verify it when GitHub sends the confirmation message. An institutional email can also make you eligible for [GitHub Education](https://education.github.com/).
 :::
@@ -149,7 +149,7 @@ The related `usethis::use_git()` function initializes Git inside the current R P
 
 ### Sign in securely 🔐
 
-GitHub requires authentication for private repositories and for operations such as pushing changes. Your GitHub website password cannot be used as the password for HTTPS Git operations. There are two supported routes; use the browser-managed route first, then create a PAT if the R checks show that one is still needed.
+GitHub requires authentication for operations such as pushing changes, and the lesson downloader works more reliably when R is signed in. Your GitHub website password cannot be used as the password for HTTPS Git operations. There are two supported routes; use the browser-managed route first, then create a PAT if the R checks show that one is still needed.
 
 #### Route A: browser-managed credentials 🌐
 
@@ -217,15 +217,11 @@ The second command should print a PyTorch version and a small two-by-two tensor.
 
 Each lesson will be distributed as a published GitHub Release. The DS4EB script contains the authoritative list of the 18 scheduled lesson repositories. For each repository, it downloads the most recently published full release whose case-sensitive tag contains `ds4eb-2027`. Tags such as `ds4eb-2027-v1` and `course-ds4eb-2027-final` match; release titles do not affect selection. Drafts, prereleases, differently capitalized tags, and releases for other years are not selected.
 
-### Check access to private repositories first 🔒
+### Sign in to GitHub first 🔑
 
-Some materials may be private while they are being prepared. Request and confirm access **before running the downloader**:
+All lesson materials are public, so you do not need to request access. The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R, set up in [Sign in securely](#sign-in-securely). It also works without a credential, but GitHub then allows only 60 requests per hour from one internet connection, and one run of the downloader needs about 40, so a second run or a shared network quickly reaches the limit. The preparation step in Section 6 also reports a missing credential as `FAIL`, so sign in before you start.
 
-1. Go to the [DS4EB forum](https://github.com/orgs/DS4EB/discussions), open the pinned discussion on access to materials for 2027 participants, and comment with your GitHub username.
-2. Wait for the organisers to grant access, then accept the invitation sent by GitHub.
-3. Sign in to GitHub in your browser and confirm that you can open the private repository.
-
-The downloader installs the `{gh}` package if needed and uses the GitHub credential available to R. Public repositories work without a token, but private lessons can be queried and downloaded only after `gh::gh_whoami()` succeeds and the reported account has repository access. If a private lesson still reports `FAIL`, confirm your invitation and credentials. As a fallback, open that repository's **Releases** page while signed in, find the most recently published full release whose tag contains `ds4eb-2027`, download its course-material archive or source ZIP, and extract it inside `materials_dir`. The later `prepare_ds4eb(materials_dir)` step will discover it there.
+If a lesson reports `FAIL`, open that repository's **Releases** page in your browser, find the most recently published full release whose tag contains `ds4eb-2027`, download its course-material archive or source ZIP, and extract it inside `materials_dir`. The later `prepare_ds4eb(materials_dir)` step will discover it there.
 
 Do not send passwords, authentication codes, or access tokens to the organisers or post them in a Discussion.
 
