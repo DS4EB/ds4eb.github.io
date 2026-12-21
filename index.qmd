@@ -4,31 +4,25 @@ subtitle: "Formerly the Science School on Quantitative Ecology (SSoQE)"
 date: 2024/04/10
 date-format: long
 date-modified: last-modified
+body-classes: ds-home
+toc: false
 editor: 
   markdown: 
     wrap: sentence
 ---
 
-::: callout-warning
-## General Information for 2027 School
+::: facts-sentence
+📅 [13.09.2027 - 18.09.2027]{.hl} (Monday to Saturday) in 🗺️ [Mariánské Lázně]{.hl}, Czech Republic, for 👥 [Master and PhD students]{.hl} of ecology or a field closely related to ecology, with [25 places]{.hl}.
+:::
 
-📅*Date:* **13.09.2027 - 18.09.2027** (Monday to Saturday)
-
-🗺️*Location:* Mariánské Lázně, **Czech Republic**
-
-👥*Who can apply:* **Master and PhD students** of ecology or a field closely related to ecology
+::: home-actions
+[Registration](About/registration.qmd){.btn .btn-primary} [Programme](About/program.qmd){.btn .btn-secondary}
 :::
 
 ## Welcome!👋
 
-::::: {layout="[ 30, 70 ]"}
-::: {#first-column}
-![](photos/SSOQE_logo3.png)
-:::
-
-::: {#second-column}
-🌍In today's world, the ability to navigate and analyze large, open-access datasets is not just an advantage—it's essential.
-Whether you're aiming to excel in your academic journey or carve out a successful career in ecology, mastery of quantitative methods is key.
+🌍In today's world, the ability to navigate and analyze [large, open-access datasets]{.hl} is not just an advantage—it's essential.
+Whether you're aiming to excel in your academic journey or carve out a successful career in ecology, mastery of [quantitative methods]{.hl-method} is key.
 
 🎓Since 2024, [Charles University in Prague](https://cuni.cz/UKEN-1.html) (CZ) and the [University of Bayreuth](https://www.uni-bayreuth.de/en) (GER) have been teaming up to run **Data Science for Ecology and Biodiversity (DS4EB)**, known until 2026 as the Science School on Quantitative Ecology (SSoQE).
 This program is tailored for both Master’s and PhD students eager to advance their skills in data analysis and ecological research.
@@ -36,5 +30,3 @@ This program is tailored for both Master’s and PhD students eager to advance t
 🌱You’ve found the official hub for all things related to the school.
 Here, you’ll get early access to preliminary information, registration details, and later on, the complete event schedule and educational materials.
 Stay tuned and get ready to transform your understanding of ecology with us!
-:::
-:::::

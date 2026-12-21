@@ -1,272 +1,846 @@
 /*-- scss:defaults --*/
 
-// Import Google Fonts
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+// DS4EB brand 2027. The tokens are recorded in the DS4EB agent instructions
+// (.ai/branding.md); this file is the website implementation of them.
+// Layout: a petrol left rail with the pages as R calls, no hero, comment-style
+// section headings, a faint plot grid on every page and a mono colophon.
 
-// SSoQE Brand Colors - System colors
-$black: #1F2937;      // default black
-$white: #F2F4F2;      // default white
+// IBM Plex: Sans Condensed (headings), Sans (body), Mono (code)
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
-// Base colors
-$midnight-green: #155560;
-$persian-green: #509A8E;
-$cambridge-blue: #A1C3B3;
+// Colour tokens
+$paper: #F6F9F8;           // page background
+$surface: #FFFFFF;         // cards, panels, table bodies
+$ink: #182729;             // body text
+$muted: #5A696A;           // captions, metadata
+$petrol: #0F4C5C;          // headings, primary, rail, table headers
+$sea-green: #4FA3A0;       // secondary: rules, method underlines (never text)
+$brass: #BFA33A;           // accent: buttons with ink text, results (never text)
+$mint: #D3E9E6;            // light fills, tags
+$link: #1F6E7E;            // links
+$tip: #E4F2EF;             // tip background
+$crimson: #B3263A;         // warnings only
+$code-background: #EAF4F1; // code blocks and inline code
+$logo-tile: #0A1316;       // ground of the hex logo
+$line: rgba(#000000, 0.09);
 
-// Accent colors
-$satin-sheen-gold: #C2A337;
+// Bootstrap and Quarto mappings
+$primary: $petrol !default;
+$body-bg: $paper !default;
+$body-color: $ink !default;
+$link-color: $link !default;
+$text-muted: $muted !default;
+$headings-color: $petrol !default;
 
-// Semantic mappings
-$body-color: $black !default;
-$body-bg: $white !default;
-$heading-color: $midnight-green !default;
-$link-color: $persian-green !default;
-$accent-color: $satin-sheen-gold !default;
+$sidebar-bg: $petrol !default;
+$sidebar-fg: $paper !default;
+$sidebar-hl: $paper !default;
+$footer-bg: $paper !default;
+$footer-fg: $muted !default;
 
-// Font family variables
-$font-family-sans-serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif !default;
-$headings-font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif !default;
-$font-family-monospace: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !default;
+$code-bg: $code-background !default;
+$code-color: $ink !default;
+$code-block-bg: $code-background !default;
+$code-block-border-left: $sea-green !default;
 
-// Font weights
-$headings-font-weight: 600 !default;
+$callout-color-note: $petrol !default;
+$callout-color-tip: $sea-green !default;
+$callout-color-important: $brass !default;
+$callout-color-caution: $brass !default;
+$callout-color-warning: $crimson !default;
+
+$dropdown-link-active-bg: $petrol !default;
+$dropdown-link-active-color: $paper !default;
+
+// Fonts
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$headings-font-family: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", system-ui, sans-serif !default;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !default;
+
+$headings-font-weight: 700 !default;
 $font-weight-base: 400 !default;
 $font-weight-bold: 700 !default;
+$font-size-base: 1rem !default;
+$line-height-base: 1.55 !default;
+$headings-line-height: 1.15 !default;
+$headings-letter-spacing: -0.01em !default;
 
-// Font sizes and line heights
-$font-size-base: 1rem !default; // 16px
-$line-height-base: 1.5 !default;
-$headings-line-height: 1.2 !default;
+// Plot-grid motif (a faint ggplot panel grid): ink lines on the paper page,
+// paper lines on the petrol rail
+$grid-cell: 48px;
+$grid-ink: rgba($ink, 0.045);
+$grid-paper: rgba($paper, 0.035);  // kept faint so it never competes with the menu
 
-// Letter spacing
-$headings-letter-spacing: -0.02em !default;
+$hex-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 
 /*-- scss:rules --*/
 
-// Base body styles
+@mixin plot-grid($colour, $width: 1px) {
+  background-image:
+    linear-gradient($colour $width, transparent $width),
+    linear-gradient(90deg, $colour $width, transparent $width);
+  background-size: $grid-cell $grid-cell;
+}
+
 body {
-  font-family: $font-family-sans-serif;
-  color: $body-color;
-  background-color: $body-bg;
-  line-height: $line-height-base;
+  @include plot-grid($grid-ink);
 }
 
-// Heading styles
-h1, .h1 {
+// Headings
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
   font-family: $headings-font-family;
   font-weight: $headings-font-weight;
-  font-size: 2.5rem; // 40px
   line-height: $headings-line-height;
-  color: $heading-color;
   letter-spacing: $headings-letter-spacing;
 }
 
-h2, .h2 {
-  font-family: $headings-font-family;
-  font-weight: $headings-font-weight;
-  font-size: 1.875rem; // 30px
-  line-height: 1.25;
-  color: $heading-color;
-  letter-spacing: $headings-letter-spacing;
-}
+h1, .h1 { font-size: 2.6rem; color: $petrol; }
+h2, .h2 { font-size: 1.95rem; color: $petrol; }
+h3, .h3 { font-size: 1.5rem; color: $petrol; }
+h4, .h4 { font-size: 1.2rem; color: $ink; }
+h5, .h5, h6, .h6 { font-size: 1rem; color: $ink; }
 
-h3, .h3 {
-  font-family: $font-family-sans-serif;
-  font-weight: 500;
-  font-size: 1.5rem; // 24px
-  line-height: 1.3;
-  color: $body-color;
-}
+// Section headings and page titles read as R comments: "# Welcome -----".
+// The marks are decoration, so screen readers are given empty alt text.
+@mixin r-comment {
+  font-family: $font-family-monospace;
+  font-variant-ligatures: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: $petrol;
 
-h4, .h4 {
-  font-family: $font-family-sans-serif;
-  font-weight: 500;
-  font-size: 1.125rem; // 18px
-  line-height: 1.4;
-  color: $body-color;
-}
+  &::before {
+    content: "# ";
+    content: "# " / "";
+    color: $muted;
+    font-weight: 400;
+  }
 
-h5, .h5, h6, .h6 {
-  font-family: $font-family-sans-serif;
-  font-weight: 500;
-  font-size: 1rem; // 16px
-  line-height: 1.4;
-  color: $body-color;
-}
-
-// Link styles
-a {
-  color: $link-color;
-  text-decoration: underline;
-  transition: color 0.2s ease;
-  
-  &:hover, &:focus {
-    color: darken($link-color, 15%);
-    text-decoration: underline;
+  &::after {
+    content: " -----";
+    content: " -----" / "";
+    color: $muted;
+    font-weight: 400;
+    white-space: nowrap;
   }
 }
 
-// Code styles
-code, .code {
-  font-family: $font-family-monospace !important;
-  background-color: $midnight-green !important; // Midnight Green background
-  padding: 0.125rem 0.25rem !important;
-  border-radius: 0.25rem !important;
-  color: $satin-sheen-gold !important; // Satin Sheen Gold text
+main.content {
+  // The hover anchor sits in the left margin, so the closing dashes follow
+  // the heading text directly
+  h2 {
+    @include r-comment;
+    font-size: 1.45rem;
+    border-bottom: 0;
+    margin-top: 2.4rem;
+    padding-bottom: 0;
+    position: relative;
+
+    .anchorjs-link {
+      position: absolute;
+      left: -1.3rem;
+      padding: 0 !important;
+    }
+  }
+
+  .quarto-title h1.title {
+    @include r-comment;
+    font-size: 2rem;
+  }
+
+  @media (max-width: 767.98px) {
+    h2 { font-size: 1.25rem; }
+    .quarto-title h1.title { font-size: 1.55rem; }
+  }
+
+  .quarto-title .subtitle {
+    color: $muted;
+    font-family: $font-family-sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+  }
+}
+
+// Links
+a {
+  color: $link;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+
+  &:hover, &:focus {
+    color: $petrol;
+    text-decoration-thickness: 2px;
+  }
+}
+
+// Key-word emphasis: a thick underline in the role colour, the word bold in
+// ink (never on a filled block). Use [words]{.hl} for concepts,
+// [words]{.hl-method} for methods and tools, [words]{.hl-result} for results.
+@mixin key-word($colour) {
+  color: $ink;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: $colour;
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.08em;
+  text-decoration-skip-ink: none;
+}
+
+.hl { @include key-word($petrol); }
+.hl-method { @include key-word($sea-green); }
+.hl-result { @include key-word($brass); }
+
+// Code: IBM Plex Mono with ligatures off, so |> and <- appear as typed
+code, kbd, pre, samp, .sourceCode {
+  font-family: $font-family-monospace;
+  font-variant-ligatures: none;
+}
+
+code {
+  background-color: $code-background;
+  color: $ink;
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+}
+
+pre, div.sourceCode {
+  background-color: $code-background;
+  border-radius: 0.375rem;
 }
 
 pre {
-  font-family: $font-family-monospace !important;
-  background-color: #D4E6DE !important; // Same light Cambridge Blue
-  padding: 1rem !important;
-  border-radius: 0.375rem !important;
+  padding: 1rem;
   overflow-x: auto;
-  
+
   code {
-    color: $body-color !important; // Black text for code blocks
-    background-color: transparent !important; // No background for code inside pre
+    background-color: transparent;
+    padding: 0;
   }
 }
 
-// Quarto-specific code elements
-.sourceCode code {
-  background-color: transparent !important;
-  color: inherit !important;
+div.sourceCode {
+  border-left: 0.3rem solid $sea-green;
 }
 
-// Button styles
+// Buttons: brass with ink text; secondary as a petrol outline
 .btn-primary {
-  background-color: $midnight-green;
-  border-color: $midnight-green;
-  color: $white;
-  
-  &:hover {
-    background-color: $persian-green;
-    border-color: $persian-green;
+  background-color: $brass;
+  border-color: $brass;
+  color: $ink;
+  font-weight: 700;
+
+  &:hover, &:focus {
+    background-color: darken($brass, 8%);
+    border-color: darken($brass, 8%);
+    color: $ink;
   }
 }
 
 .btn-secondary {
   background-color: transparent;
-  border: 2px solid $midnight-green;
-  color: $midnight-green;
-  
-  &:hover {
-    background-color: rgba($cambridge-blue, 0.15);
-    border-color: $midnight-green;
-    color: $midnight-green;
+  border: 2px solid $petrol;
+  color: $petrol;
+  font-weight: 700;
+
+  &:hover, &:focus {
+    background-color: $mint;
+    border-color: $petrol;
+    color: $petrol;
   }
 }
 
-// Accent elements
-.accent, .highlight {
-  color: $satin-sheen-gold;
+.btn {
+  text-decoration: none;
+  padding: 0.55rem 1.3rem;
+  margin: 0 0.5rem 0.5rem 0;
 }
 
-.bg-accent {
-  background-color: $satin-sheen-gold;
-  color: $white;
+// Tags and light fills
+.badge, .tag {
+  background-color: $mint;
+  color: $ink;
 }
 
-// Dividers and borders
 hr, .divider {
-  border-color: rgba($black, 0.2);
+  border-color: $line;
+  opacity: 1;
 }
 
-// Navbar styling
-.navbar {
-  background-color: $midnight-green;
-  border-bottom: 1px solid rgba($black, 0.1);
-  
-  .navbar-brand {
-    color: $white;
+// Left rail: the docked sidebar, petrol with the paper plot grid
+#quarto-sidebar.sidebar {
+  background-color: $petrol;
+  @include plot-grid($grid-paper);
+  color: $paper;
+  border-right: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($paper, 0.35) transparent;
+
+  .sidebar-header {
+    padding-top: 2rem !important;
+  }
+
+  // The hex mark, larger than Quarto's default logo
+  .sidebar-logo {
+    max-width: 7rem;
+    max-height: none;
+    width: 7rem;
+    height: auto;
+    border-radius: 0;
+    margin-bottom: 0.6rem;
+  }
+
+  .sidebar-title {
     font-family: $headings-font-family;
     font-weight: 700;
-    font-size: 1.75rem; // 28px - appropriate for navbar brand
-  }
-  
-  .nav-link {
-    color: $white;
-    font-weight: 600;
-    font-size: 1.125rem; // 18px - good readability for nav links
-    
-    &:hover, &:focus {
-      color: $white;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+
+    a {
+      color: $paper;
+      font-weight: 700;
+      text-decoration: none;
     }
+
+    .br { font-weight: 400; }
   }
-  
-  // Specific styling for collapsed navbar
-  .navbar-collapse {
-    .nav-link {
-      color: $white;
-      
-      &:hover, &:focus, &:active {
-        color: $white;
-        background-color: $midnight-green;
+
+  .rail-name {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: rgba($paper, 0.85);
+  }
+
+
+  .sidebar-header-item, .sidebar-footer-item {
+    p { margin: 0; }
+  }
+
+  // Right padding matches the search box, so the centred name lines up
+  // with the mark and the wordmark
+  .quarto-sidebar-header {
+    padding: 0.4rem 1.05rem 0.2rem 0;
+  }
+
+  // Mark, wordmark and full name centred in the rail
+  .sidebar-header, .quarto-sidebar-header {
+    text-align: center !important;
+  }
+
+  .sidebar-logo-link {
+    display: block;
+  }
+
+  .sidebar-title {
+    display: block;
+    width: 100%;
+  }
+
+  // Menu, two levels. Every page is an R call with a ">" prompt. Second
+  // level: a group label written as an R comment ("# about 2027") in bold
+  // mint, then its pages indented under a guide line. All page links are full paper at the same size; the current page
+  // gets a brass bar.
+  .sidebar-menu-container {
+    font-family: $font-family-monospace;
+    font-variant-ligatures: none;
+    margin-top: 0.4rem;
+  }
+
+  .sidebar-item .sidebar-item-container {
+    border-left: 3px solid transparent;
+  }
+
+  .sidebar-link {
+    color: $paper;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.22rem 0 0.22rem 0.5rem;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { color: $paper; text-decoration: underline; }
+  }
+
+  .sidebar-item:not(.sidebar-item-section) .sidebar-link .menu-text::before {
+    content: "> ";
+    content: "> " / "";
+    color: rgba($paper, 0.6);
+    font-weight: 400;
+  }
+
+  .sidebar-link.active {
+    font-weight: 600;
+  }
+
+  .sidebar-item-container:has(.sidebar-link.active) {
+    border-left-color: $brass;
+    background-color: rgba($paper, 0.12);
+  }
+
+  // Group labels: always open, so they are labels, not toggles
+  .sidebar-item-section {
+    margin-top: 1.3rem;
+
+    > .sidebar-item-container .sidebar-link {
+      color: $mint;
+      font-size: 1rem;
+      font-weight: 600;
+      pointer-events: none;
+      cursor: default;
+
+      .menu-text::before {
+        content: "# ";
+        content: "# " / "";
+        color: rgba($mint, 0.6);
+        font-weight: 400;
       }
     }
+
+    .bi-chevron-right { display: none; }
   }
-  
-  // Ensure dropdown items also have proper styling
-  .dropdown-menu {
-    background-color: $white;
-    
-    .dropdown-item {
-      color: $black;
-      
-      &:hover, &:focus {
-        color: $white;
-        background-color: $midnight-green;
+
+  .sidebar-section.depth1 {
+    margin: 0.2rem 0 0 0.7rem;
+    padding-left: 0;
+    border-left: 2px solid rgba($mint, 0.45);
+  }
+  .quarto-sidebar-footer {
+    font-size: 0.85rem;
+    color: $paper;
+    border-top: 1px solid rgba($paper, 0.25);
+    padding-top: 0.9rem;
+    margin: 1.5rem 0;
+  }
+
+  // Search box on the dark rail
+  .aa-DetachedSearchButton {
+    background-color: rgba($paper, 0.1);
+    border-color: rgba($paper, 0.3);
+
+    .aa-DetachedSearchButtonIcon, .aa-DetachedSearchButtonPlaceholder {
+      color: rgba($paper, 0.8);
+    }
+  }
+}
+
+// Wide screens: mark and wordmark first, then the full name, the menu, and
+// the dates at the foot of the rail
+@media (min-width: 992px) {
+  #quarto-sidebar.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    > * { order: 3; }
+    > .sidebar-header { order: 1; }
+    > .quarto-sidebar-header { order: 2; }
+    > .quarto-sidebar-footer { order: 4; margin-top: auto; }
+  }
+}
+
+// Shorter windows (laptops, scaled displays): tighten the rail so the whole
+// menu and the dates fit without a scrollbar
+@media (min-width: 992px) and (max-height: 1000px) {
+  #quarto-sidebar.sidebar {
+    .sidebar-header { padding-top: 1.2rem !important; }
+
+    .sidebar-logo {
+      width: 5rem;
+      max-width: 5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-title { font-size: 1.8rem; }
+    .sidebar-link { padding-top: 0.12rem; padding-bottom: 0.12rem; }
+    .sidebar-item-section { margin-top: 0.8rem; }
+
+    .quarto-sidebar-footer {
+      margin: 0.8rem 0;
+      padding-top: 0.6rem;
+    }
+  }
+}
+
+// Short windows: mark and wordmark side by side, as in the lockup
+@media (min-width: 992px) and (max-height: 820px) {
+  #quarto-sidebar.sidebar {
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-top: 0.9rem !important;
+    }
+
+    .sidebar-logo {
+      width: 3.2rem;
+      max-width: 3.2rem;
+      margin-bottom: 0;
+    }
+
+    .sidebar-title {
+      width: auto;
+      font-size: 1.9rem;
+    }
+
+    .rail-name { font-size: 0.8rem; }
+    .sidebar-search { margin-top: 0; }
+    .sidebar-item-section { margin-top: 0.6rem; }
+    .sidebar-link { padding-top: 0.08rem; padding-bottom: 0.08rem; }
+  }
+}
+
+// Very short windows: drop the full name (the page title repeats it); below
+// this the rail scrolls, with a thin scrollbar
+@media (min-width: 992px) and (max-height: 700px) {
+  #quarto-sidebar.sidebar {
+    .quarto-sidebar-header { display: none; }
+    .quarto-sidebar-footer { margin: 0.5rem 0; }
+  }
+}
+
+// Wordmark braces and the "4" in brass
+.br {
+  color: $brass;
+  font-weight: 400;
+  margin: 0 0.04em;
+}
+
+.a4 {
+  color: $brass;
+}
+
+// Small screens: the rail folds into a petrol top bar with the toggle
+.quarto-secondary-nav {
+  background-color: $petrol;
+  @include plot-grid($grid-paper);
+  color: $paper;
+  border-bottom: 0;
+
+  .quarto-btn-toggle, .quarto-search-button, .breadcrumb, .breadcrumb a,
+  .breadcrumb-item + .breadcrumb-item::before {
+    color: $paper !important;
+  }
+
+  .breadcrumb {
+    font-family: $font-family-monospace;
+    font-variant-ligatures: none;
+    font-size: 0.85rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .quarto-page-breadcrumbs {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  // The hex mark leads the bar; the toggle sits at the right as the menu
+  .container-fluid {
+    align-items: center;
+
+    &::before {
+      content: "";
+      order: 1;
+      flex: none;
+      width: 2rem;
+      aspect-ratio: 0.866;
+      margin-right: 0.7rem;
+      background: url("photos/ds4eb_hex_180.png") center / contain no-repeat;
+    }
+
+    > .quarto-page-breadcrumbs { order: 2; }
+    > .flex-grow-1 { order: 3; }
+    > .quarto-search-button { order: 4; }
+    > .quarto-btn-toggle { order: 5; }
+  }
+}
+
+// Home page: title without a hero, then the facts as one sentence
+.ds-home main.content {
+  .quarto-title h1.title {
+    font-family: $headings-font-family;
+    font-weight: 700;
+    font-size: 2.6rem;
+    letter-spacing: -0.01em;
+
+    &::before, &::after { content: none; }
+  }
+
+  .facts-sentence {
+    font-size: 1.4rem;
+    line-height: 1.5;
+    margin: 1.2rem 0 1.4rem;
+  }
+
+  .home-actions {
+    margin-bottom: 1rem;
+  }
+}
+
+// Footer: a quiet mono colophon on paper
+.nav-footer {
+  background-color: transparent;
+  color: $muted;
+  border-top: 1px dashed rgba($ink, 0.25);
+  font-family: $font-family-monospace;
+  font-variant-ligatures: none;
+  font-size: 0.8rem;
+
+  a {
+    color: $muted;
+  }
+}
+
+// Callouts in the brand roles: a role-coloured left bar and a tinted title
+// row on a white body; tips sit on the tip background, warnings use crimson.
+// The type name ("Tip", "Warning") stays visible before a custom title,
+// so the meaning never rests on colour alone.
+$callout-roles: (
+  note: ($petrol, $mint, $surface),
+  tip: ($sea-green, darken($tip, 4%), $tip),
+  important: ($brass, rgba($brass, 0.18), $surface),
+  caution: ($brass, rgba($brass, 0.18), $surface),
+  warning: ($crimson, rgba($crimson, 0.1), $surface)
+);
+
+div.callout {
+  border: 1px solid $line !important;
+  border-left-width: 0.3rem !important;
+  border-radius: 0.375rem;
+
+  .callout-title-container {
+    color: $ink;
+    font-weight: 700;
+
+    // Quarto hides the type name for screen readers only; show it as a label
+    .screen-reader-only {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+
+      &::after {
+        content: ": ";
       }
     }
   }
 }
 
-// Card styling
+@each $role, $colours in $callout-roles {
+  div.callout.callout-#{$role} {
+    border-left-color: nth($colours, 1) !important;
+    background-color: nth($colours, 3);
+
+    > .callout-header {
+      background-color: nth($colours, 2) !important;
+    }
+  }
+}
+
+// Cards
 .card {
-  background-color: $white;
-  border: 1px solid rgba($black, 0.1);
+  background-color: $surface;
+  border: 1px solid $line;
   border-radius: 0.5rem;
 }
 
-// Blockquote styling
+// Blockquote
 blockquote {
-  border-left: 4px solid $persian-green;
-  background-color: rgba($cambridge-blue, 0.1);
+  border-left: 4px solid $sea-green;
+  background-color: $tip;
   padding: 1rem;
   margin: 1rem 0;
-  font-style: italic;
 }
 
-// Table styling
+// Tables: petrol header, light row rules, faint mint stripes
 table {
   border-collapse: collapse;
-  
+
   th {
-    background-color: $midnight-green !important;
-    color: $white !important;
-    font-weight: 600;
+    background-color: $petrol !important;
+    color: $paper !important;
+    font-weight: 700;
+    border-color: $petrol !important;
   }
-  
+
   td, th {
-    border: 1px solid rgba($black, 0.2);
-    padding: 0.75rem;
+    border: 0;
+    border-bottom: 1px solid $line;
+    padding: 0.65rem 0.75rem;
   }
-  
-  tr:nth-child(odd) {
-    background-color: rgba($cambridge-blue, 0.5) !important; // Very light Cambridge Blue
+
+  tbody tr:nth-child(odd) > * {
+    background-color: rgba($mint, 0.35) !important;
+    --bs-table-accent-bg: transparent;
+    --bs-table-bg-type: transparent !important;
   }
 }
 
-// Figure styling
+// Programme: calendar blocks drawn from the table (About/_programme_calendar.html)
+.ds-cal-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.ds-cal {
+  --ds-cal-hour: 3.8rem;
+  display: grid;
+  grid-template-columns: 3.4rem repeat(var(--ds-cal-days), minmax(6.5rem, 1fr));
+  gap: 0 0.35rem;
+  min-width: 44rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.ds-cal-head {
+  font-family: $headings-font-family;
+  font-weight: 700;
+  color: $petrol;
+  border-bottom: 2px solid $petrol;
+  padding-bottom: 0.3rem;
+}
+
+.ds-cal-hours, .ds-cal-day {
+  position: relative;
+  height: calc(var(--ds-cal-hours) * var(--ds-cal-hour));
+}
+
+.ds-cal-day {
+  background-image: linear-gradient($line 1px, transparent 1px);
+  background-size: 100% var(--ds-cal-hour);
+}
+
+.ds-cal-hours span {
+  position: absolute;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  font-family: $font-family-monospace;
+  font-size: 0.72rem;
+  color: $muted;
+}
+
+.ds-cal-block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.2rem;
+  font-size: 0.76rem;
+  line-height: 1.2;
+
+  .ds-cal-time {
+    display: block;
+    font-family: $font-family-monospace;
+    font-variant-ligatures: none;
+    font-size: 0.66rem;
+  }
+
+  a { text-decoration: none; }
+
+  // Blocks of 45 minutes or less have room for the label only; the hour
+  // axis and the block's tooltip still give the time
+  &.short .ds-cal-time { display: none; }
+
+  &.lesson { background-color: $petrol; color: $paper; font-weight: 600; a { color: $paper; } }
+  &.school { background-color: $surface; color: $petrol; font-weight: 700; box-shadow: inset 0 0 0 2px $petrol; }
+  &.meal { background-color: $mint; color: $ink; }
+  &.out { background-color: $sea-green; color: $ink; }
+  &.social { background-color: $brass; color: $ink; }
+  &.free { background-color: transparent; color: $muted; box-shadow: inset 0 0 0 1px rgba($ink, 0.18); }
+}
+
+.ds-cal-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  font-size: 0.85rem;
+  color: $muted;
+
+  i {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.1rem;
+
+    &.lesson { background-color: $petrol; }
+    &.school { background-color: $surface; box-shadow: inset 0 0 0 2px $petrol; }
+    &.meal { background-color: $mint; }
+    &.out { background-color: $sea-green; }
+    &.social { background-color: $brass; }
+    &.free { box-shadow: inset 0 0 0 1px rgba($ink, 0.3); }
+  }
+}
+
+.ds-cal-swipe {
+  display: none;
+  font-size: 0.85rem;
+  color: $muted;
+  margin-bottom: 0;
+}
+
+
+@media (max-width: 767.98px) {
+  .ds-cal-swipe { display: block; }
+}
+
+// Team: each person a card with the photo in a hexagon
+.ds-team main.content section.level2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.6rem 2rem;
+
+  > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+}
+
+.ds-team main.content section.level3 {
+  position: relative;
+  padding-left: 7rem;
+  min-height: 7.5rem;
+
+  h3 {
+    font-size: 1.25rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0.4rem;
+
+    img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6rem !important;
+      height: auto;
+      aspect-ratio: 0.866;
+      object-fit: cover;
+      clip-path: $hex-clip;
+      border-radius: 0;
+      float: none;
+    }
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+
+    li { margin-bottom: 0.15rem; }
+  }
+}
+
+// Images
 figure, .figure {
   img {
-    border-radius: 0.5rem; // 8px curved corners
+    border-radius: 0.5rem;
   }
 }
 
-// General image styling
 img {
-  border-radius: 0.375rem; // 6px curved corners for all images
+  border-radius: 0.375rem;
   max-width: 100%;
   height: auto;
 }

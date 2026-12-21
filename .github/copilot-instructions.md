@@ -15,12 +15,12 @@
 - Use relative paths and image references that match the current site structure, such as photos/... and About/....
 
 ## Navigation and site structure
-- If you add, rename, or remove a page, update _quarto.yml so the navbar and page navigation remain correct.
-- Keep the existing information architecture intact: About the Workshop, Meet the Team, and Previous runs.
+- If you add, rename, or remove a page, update the sidebar in _quarto.yml (the site's left rail, whose entries read as R calls such as `programme()`) so the page navigation remains correct.
+- Keep the existing information architecture intact: home, team, the current year's pages (`# about 2027`) and previous runs (`# previous runs`).
 
 ## Content style
 - Use clear Markdown and Quarto syntax.
-- Preserve existing emoji usage and callout blocks where they are already used.
+- Preserve existing emoji usage and callout blocks in page bodies; the rail's menu entries are R calls without emoji.
 - When editing pages, keep section headings, titles, dates, and metadata consistent with nearby pages.
 - Avoid unnecessary dependencies, large refactors, or unrelated changes.
 
