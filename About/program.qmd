@@ -17,6 +17,17 @@ editor:
 
 <!-- The excursion was moved to Thursday due to the weather forecast. -->
 
+<!--
+  This table is also drawn as the week calendar (About/_programme_calendar.html).
+  - Times: "H:MM - H:MM" with a plain hyphen, for example "16:30 - 18:00".
+  - Keep "Time" as the first header and one column per day.
+  - Cells of one day in adjacent time slots with the same visible text become one block; link targets are not compared.
+  - "\-" or an empty cell leaves the slot blank.
+  - Colours come from keywords anywhere in the cell, case-insensitive, checked in this order with the first match winning: Breakfast, Lunch, Dinner, Coffee (meal or break); Walk, Excursion (outdoors); Social; Welcome, Wrap-up; Arrival, Free time; anything else is drawn as a lecture. So "Welcome dinner" is drawn as a meal.
+  - "**!!15:00!!**<br>" at the start of a cell starts the block at that time.
+  - Blocks are drawn up to 22:00; their label keeps the real end time.
+-->
+
 | Time | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
 |:---:|:---|:---|:---|:---|:---|:---|
 | 8:00 - 9:00 | \- | Breakfast | Breakfast | Breakfast | Breakfast | Breakfast |

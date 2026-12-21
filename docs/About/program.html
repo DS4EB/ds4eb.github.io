@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 18, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -256,6 +256,16 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="preliminary-program-2026" class="level2">
 <h2 class="anchored" data-anchor-id="preliminary-program-2026">Preliminary Program 2026</h2>
 <!-- The excursion was moved to Thursday due to the weather forecast. -->
+<!--
+  This table is also drawn as the week calendar (About/_programme_calendar.html).
+  - Times: "H:MM - H:MM" with a plain hyphen, for example "16:30 - 18:00".
+  - Keep "Time" as the first header and one column per day.
+  - Cells of one day in adjacent time slots with the same visible text become one block; link targets are not compared.
+  - "\-" or an empty cell leaves the slot blank.
+  - Colours come from keywords anywhere in the cell, case-insensitive, checked in this order with the first match winning: Breakfast, Lunch, Dinner, Coffee (meal or break); Walk, Excursion (outdoors); Social; Welcome, Wrap-up; Arrival, Free time; anything else is drawn as a lecture. So "Welcome dinner" is drawn as a meal.
+  - "**!!15:00!!**<br>" at the start of a cell starts the block at that time.
+  - Blocks are drawn up to 22:00; their label keeps the real end time.
+-->
 <table class="table-striped caption-top table">
 <thead>
 <tr class="header">
@@ -470,7 +480,7 @@ document.addEventListener("DOMContentLoaded", function () {
     `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
 
   const cal = document.createElement("div");
-  cal.className = "ds-cal-wrap column-page";
+  cal.className = "ds-cal-wrap";
   cal.innerHTML = `<p class="ds-cal-swipe">Swipe sideways for the other days →</p>
     <div class="ds-cal-scroll"><div class="ds-cal" style="--ds-cal-days:${days.length};--ds-cal-hours:${span}">
       <div></div>${heads}<div class="ds-cal-hours" aria-hidden="true">${hours}</div>${cols}</div></div>

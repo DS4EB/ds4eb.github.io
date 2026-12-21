@@ -84,7 +84,7 @@
     `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
 
   const cal = document.createElement("div");
-  cal.className = "ds-cal-wrap column-page";
+  cal.className = "ds-cal-wrap";
   cal.innerHTML = `<p class="ds-cal-swipe">Swipe sideways for the other days →</p>
     <div class="ds-cal-scroll"><div class="ds-cal" style="--ds-cal-days:${days.length};--ds-cal-hours:${span}">
       <div></div>${heads}<div class="ds-cal-hours" aria-hidden="true">${hours}</div>${cols}</div></div>
