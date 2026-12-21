@@ -12,7 +12,7 @@ editor:
 
 ## Organising Team 🧑‍🚀
 
-### Franka Gaiser <img src="/photos/franka_hex.jpg" align="right" width="120"/>
+### Franka Gaiser <img src="/photos/franka_hex.jpg" alt="Franka Gaiser" align="right" width="120"/>
 
 -   Postdoctoral Researcher in Palaeoecology and Biogeography
 -   🏦Friedrich-Alexander University Erlangen-Nuremberg, Erlangen, Germany

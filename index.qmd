@@ -12,7 +12,7 @@ editor:
 ---
 
 ::: facts-sentence
-📅 [13.09.2027 - 18.09.2027]{.hl} (Monday to Saturday) in 🗺️ [Mariánské Lázně]{.hl-method}, Czech Republic, for 👥 [Master and PhD students]{.hl} of ecology or a field closely related to ecology, with [25 places]{.hl-result}.
+📅 [13.09.2027 - 18.09.2027]{.hl} (Monday to Saturday) in 🗺️ [Mariánské Lázně]{.hl}, Czech Republic, for 👥 [Master and PhD students]{.hl} of ecology or a field closely related to ecology, with [25 places]{.hl}.
 :::
 
 ::: home-actions

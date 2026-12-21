@@ -6,6 +6,7 @@ format:
         <meta name="robots" content="noindex, nofollow">
 date: 2025/08/06
 date-format: long
+sidebar: rail
 date-modified: last-modified
 editor: 
   markdown: 

@@ -80,7 +80,7 @@
   }
   const heads = days.map(d => `<div class="ds-cal-head">${d}</div>`).join("");
   const cols = blocks.map((bs, d) => `<div class="ds-cal-day" role="list" aria-label="${days[d]}">${bs.map(b =>
-    `<div class="ds-cal-block ${b.kind}${b.end - b.start <= 0.5 ? " short" : ""}" role="listitem" title="${fmt(b.start)}–${fmt(b.end)} ${b.key.replace(/!!\s*\d{1,2}:\d{2}\s*!!/, "").replace(/"/g, "&quot;").trim()}" style="top:${pct(b.start)}%;height:calc(${(pct(b.end) - pct(b.start)).toFixed(3)}% - 2px)">` +
+    `<div class="ds-cal-block ${b.kind}${b.end - b.start <= 0.75 ? " short" : ""}" role="listitem" title="${fmt(b.start)}–${fmt(b.end)} ${b.key.replace(/!!\s*\d{1,2}:\d{2}\s*!!/, "").replace(/"/g, "&quot;").trim()}" style="top:${pct(b.start)}%;height:calc(${(pct(b.end) - pct(b.start)).toFixed(3)}% - 2px)">` +
     `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
 
   const cal = document.createElement("div");

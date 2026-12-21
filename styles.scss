@@ -273,6 +273,8 @@ hr, .divider {
   @include plot-grid($grid-paper);
   color: $paper;
   border-right: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($paper, 0.35) transparent;
 
   .sidebar-header {
     padding-top: 2rem !important;
@@ -437,6 +439,67 @@ hr, .divider {
   }
 }
 
+// Shorter windows (laptops, scaled displays): tighten the rail so the whole
+// menu and the dates fit without a scrollbar
+@media (min-width: 992px) and (max-height: 1000px) {
+  #quarto-sidebar.sidebar {
+    .sidebar-header { padding-top: 1.2rem !important; }
+
+    .sidebar-logo {
+      width: 5rem;
+      max-width: 5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .sidebar-title { font-size: 1.8rem; }
+    .sidebar-link { padding-top: 0.12rem; padding-bottom: 0.12rem; }
+    .sidebar-item-section { margin-top: 0.8rem; }
+
+    .quarto-sidebar-footer {
+      margin: 0.8rem 0;
+      padding-top: 0.6rem;
+    }
+  }
+}
+
+// Short windows: mark and wordmark side by side, as in the lockup
+@media (min-width: 992px) and (max-height: 820px) {
+  #quarto-sidebar.sidebar {
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding-top: 0.9rem !important;
+    }
+
+    .sidebar-logo {
+      width: 3.2rem;
+      max-width: 3.2rem;
+      margin-bottom: 0;
+    }
+
+    .sidebar-title {
+      width: auto;
+      font-size: 1.9rem;
+    }
+
+    .rail-name { font-size: 0.8rem; }
+    .sidebar-search { margin-top: 0; }
+    .sidebar-item-section { margin-top: 0.6rem; }
+    .sidebar-link { padding-top: 0.08rem; padding-bottom: 0.08rem; }
+  }
+}
+
+// Very short windows: drop the full name (the page title repeats it); below
+// this the rail scrolls, with a thin scrollbar
+@media (min-width: 992px) and (max-height: 700px) {
+  #quarto-sidebar.sidebar {
+    .quarto-sidebar-header { display: none; }
+    .quarto-sidebar-footer { margin: 0.5rem 0; }
+  }
+}
+
 // Wordmark braces and the "4" in brass
 .br {
   color: $brass;
@@ -533,7 +596,8 @@ hr, .divider {
 
 // Callouts in the brand roles: a role-coloured left bar and a tinted title
 // row on a white body; tips sit on the tip background, warnings use crimson.
-// Each callout keeps its type name in words for screen readers.
+// The type name ("Tip", "Warning") stays visible before a custom title,
+// so the meaning never rests on colour alone.
 $callout-roles: (
   note: ($petrol, $mint, $surface),
   tip: ($sea-green, darken($tip, 4%), $tip),
@@ -550,6 +614,20 @@ div.callout {
   .callout-title-container {
     color: $ink;
     font-weight: 700;
+
+    // Quarto hides the type name for screen readers only; show it as a label
+    .screen-reader-only {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+
+      &::after {
+        content: ": ";
+      }
+    }
   }
 }
 
@@ -606,10 +684,11 @@ table {
 // Programme: calendar blocks drawn from the table (About/_programme_calendar.html)
 .ds-cal-scroll {
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .ds-cal {
-  --ds-cal-hour: 3rem;
+  --ds-cal-hour: 3.8rem;
   display: grid;
   grid-template-columns: 3.4rem repeat(var(--ds-cal-days), minmax(6.5rem, 1fr));
   gap: 0 0.35rem;
@@ -659,12 +738,12 @@ table {
     font-family: $font-family-monospace;
     font-variant-ligatures: none;
     font-size: 0.66rem;
-    opacity: 0.8;
   }
 
   a { text-decoration: none; }
 
-  // Half-hour blocks have room for one line: the label, not the time
+  // Blocks of 45 minutes or less have room for the label only; the hour
+  // axis and the block's tooltip still give the time
   &.short .ds-cal-time { display: none; }
 
   &.lesson { background-color: $petrol; color: $paper; font-weight: 600; a { color: $paper; } }

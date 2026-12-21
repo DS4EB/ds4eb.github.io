@@ -25,6 +25,7 @@ website:
   # The left rail: petrol, with the hex mark, the {DS4EB} wordmark and the
   # pages as R calls. On small screens it folds into a top bar with a toggle.
   sidebar:
+    id: rail
     style: docked
     logo: photos/ds4eb_hex_512.png
     logo-alt: "DS4EB logo: home"

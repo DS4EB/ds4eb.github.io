@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2809206c3df2e06e5fc08fa9f7259f71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dc7c0522c90eb9c70373571affdf029f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-fc1ae2fc78c1043c246295cf8d725fd4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -451,7 +451,7 @@ ul.task-list li input[type="checkbox"] {
   }
   const heads = days.map(d => `<div class="ds-cal-head">${d}</div>`).join("");
   const cols = blocks.map((bs, d) => `<div class="ds-cal-day" role="list" aria-label="${days[d]}">${bs.map(b =>
-    `<div class="ds-cal-block ${b.kind}${b.end - b.start <= 0.5 ? " short" : ""}" role="listitem" title="${fmt(b.start)}–${fmt(b.end)} ${b.key.replace(/!!\s*\d{1,2}:\d{2}\s*!!/, "").replace(/"/g, "&quot;").trim()}" style="top:${pct(b.start)}%;height:calc(${(pct(b.end) - pct(b.start)).toFixed(3)}% - 2px)">` +
+    `<div class="ds-cal-block ${b.kind}${b.end - b.start <= 0.75 ? " short" : ""}" role="listitem" title="${fmt(b.start)}–${fmt(b.end)} ${b.key.replace(/!!\s*\d{1,2}:\d{2}\s*!!/, "").replace(/"/g, "&quot;").trim()}" style="top:${pct(b.start)}%;height:calc(${(pct(b.end) - pct(b.start)).toFixed(3)}% - 2px)">` +
     `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
 
   const cal = document.createElement("div");
