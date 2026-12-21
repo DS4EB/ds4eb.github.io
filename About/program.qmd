@@ -23,7 +23,7 @@ editor:
   - Keep "Time" as the first header and one column per day.
   - Cells of one day in adjacent time slots with the same visible text become one block; link targets are not compared.
   - "\-" or an empty cell leaves the slot blank.
-  - Colours come from keywords: Breakfast, Lunch, Dinner, Coffee (meal or break); Walk, Excursion (outdoors); Social; Welcome, Wrap-up; Arrival, Free time; anything else is drawn as a lecture.
+  - Colours come from keywords anywhere in the cell, case-insensitive, checked in this order with the first match winning: Breakfast, Lunch, Dinner, Coffee (meal or break); Walk, Excursion (outdoors); Social; Welcome, Wrap-up; Arrival, Free time; anything else is drawn as a lecture. So "Welcome dinner" is drawn as a meal.
   - "**!!15:00!!**<br>" at the start of a cell starts the block at that time.
   - Blocks are drawn up to 22:00; their label keeps the real end time.
 -->

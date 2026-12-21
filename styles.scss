@@ -682,12 +682,6 @@ table {
 }
 
 // Programme: calendar blocks drawn from the table (About/_programme_calendar.html)
-// Page width without a "column-page" class: Quarto fades the left rail
-// whenever a column-* element is on screen
-.page-columns .ds-cal-wrap {
-  grid-column: page-start / page-end;
-}
-
 .ds-cal-scroll {
   overflow-x: auto;
   overflow-y: hidden;
