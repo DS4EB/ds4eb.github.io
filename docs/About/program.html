@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2809206c3df2e06e5fc08fa9f7259f71.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fc1ae2fc78c1043c246295cf8d725fd4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8c9031d03900ade23f69911ceb48eb64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 18, 2026</p>
+      <p class="date-modified">December 21, 2026</p>
     </div>
   </div>
     
@@ -256,6 +256,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="preliminary-program-2026" class="level2">
 <h2 class="anchored" data-anchor-id="preliminary-program-2026">Preliminary Program 2026</h2>
 <!-- The excursion was moved to Thursday due to the weather forecast. -->
+<!--
+  This table is also drawn as the week calendar (About/_programme_calendar.html).
+  - Times: "H:MM - H:MM" with a plain hyphen, for example "16:30 - 18:00".
+  - Keep "Time" as the first header and one column per day.
+  - Consecutive cells with identical text (link included) become one block.
+  - "\-" or an empty cell leaves the slot blank.
+  - Colours come from keywords: Breakfast, Lunch, Dinner, Coffee (meal or break);
+    Walk, Excursion (outdoors); Social; Welcome, Wrap-up; Arrival, Free time;
+    anything else is drawn as a lecture.
+  - "**!!15:00!!**<br>" at the start of a cell starts the block at that time.
+  - Blocks are drawn up to 22:00; their label keeps the real end time.
+-->
 <table class="table-striped caption-top table">
 <thead>
 <tr class="header">
@@ -470,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
     `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
 
   const cal = document.createElement("div");
-  cal.className = "ds-cal-wrap column-page";
+  cal.className = "ds-cal-wrap";
   cal.innerHTML = `<p class="ds-cal-swipe">Swipe sideways for the other days →</p>
     <div class="ds-cal-scroll"><div class="ds-cal" style="--ds-cal-days:${days.length};--ds-cal-hours:${span}">
       <div></div>${heads}<div class="ds-cal-hours" aria-hidden="true">${hours}</div>${cols}</div></div>
