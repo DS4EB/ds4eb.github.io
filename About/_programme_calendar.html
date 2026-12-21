@@ -1,0 +1,96 @@
+<!--
+  Programme as calendar blocks. The Markdown table in program.qmd stays the
+  single source: this script reads it, merges consecutive identical cells of
+  a day into one block, draws the blocks, and hides the table. Without
+  JavaScript the table is shown.
+-->
+<script>
+(function () {
+  const table = Array.from(document.querySelectorAll("main table"))
+    .find(t => /^\s*Time\s*$/.test(t.querySelector("th")?.textContent || ""));
+  if (!table) return;
+
+  const toHours = s => {
+    const [h, m] = s.trim().split(":").map(Number);
+    return h + (m || 0) / 60;
+  };
+  const fmt = t => {
+    const h = Math.floor(t) % 24, m = Math.round((t % 1) * 60);
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  };
+  const kind = text => {
+    if (/Breakfast|Lunch|Dinner|Coffee/i.test(text)) return "meal";
+    if (/Walk|Excursion/i.test(text)) return "out";
+    if (/Social/i.test(text)) return "social";
+    if (/Welcome|Wrap-up/i.test(text)) return "school";
+    if (/Arrival|Free time/i.test(text)) return "free";
+    return "lesson";
+  };
+
+  const days = Array.from(table.querySelectorAll("thead th")).slice(1)
+    .map(th => th.textContent.trim());
+  const rows = Array.from(table.querySelectorAll("tbody tr")).map(tr => {
+    const cells = Array.from(tr.children);
+    let [start, end] = cells[0].textContent.split("-").map(toHours);
+    if (end <= start) end += 24;
+    return { start, end, cells: cells.slice(1) };
+  });
+  if (!days.length || !rows.length) return;
+
+  // Blocks per day; a time in the cell such as "!!15:00!!" sets the start
+  const blocks = days.map((_, d) => {
+    const out = [];
+    rows.forEach(r => {
+      const cell = r.cells[d];
+      if (!cell) return;
+      const key = cell.textContent.replace(/\s+/g, " ").trim();
+      if (key === "" || key === "-") return;
+      const last = out[out.length - 1];
+      if (last && last.key === key && Math.abs(last.end - r.start) < 1e-6) {
+        last.end = r.end;
+        return;
+      }
+      const html = cell.cloneNode(true);
+      let start = r.start;
+      const time = key.match(/!!\s*(\d{1,2}:\d{2})\s*!!/);
+      if (time) {
+        start = toHours(time[1]);
+        html.querySelectorAll("strong").forEach(s => {
+          if (/!!/.test(s.textContent)) s.remove();
+        });
+        html.querySelectorAll("br").forEach(b => {
+          if (b === html.firstChild || !b.previousSibling) b.remove();
+        });
+      }
+      out.push({ key, start, end: r.end, kind: kind(key), html: html.innerHTML.trim() });
+    });
+    return out;
+  });
+
+  // Hours shown: from the first start to 22:00 at most; later blocks are cut
+  // there, and their own time line still gives the real end
+  const first = Math.floor(Math.min(...rows.map(r => r.start)));
+  const last = Math.min(22, Math.ceil(Math.max(...rows.map(r => r.end))));
+  const span = last - first;
+  const pct = t => ((Math.min(Math.max(t, first), last) - first) / span * 100).toFixed(3);
+
+  let hours = "";
+  for (let h = first; h <= last; h++) {
+    hours += `<span style="top:${pct(h)}%">${fmt(h)}</span>`;
+  }
+  const heads = days.map(d => `<div class="ds-cal-head">${d}</div>`).join("");
+  const cols = blocks.map((bs, d) => `<div class="ds-cal-day" role="list" aria-label="${days[d]}">${bs.map(b =>
+    `<div class="ds-cal-block ${b.kind}${b.end - b.start <= 0.5 ? " short" : ""}" role="listitem" title="${fmt(b.start)}–${fmt(b.end)} ${b.key.replace(/!!\s*\d{1,2}:\d{2}\s*!!/, "").replace(/"/g, "&quot;").trim()}" style="top:${pct(b.start)}%;height:calc(${(pct(b.end) - pct(b.start)).toFixed(3)}% - 2px)">` +
+    `<span class="ds-cal-time">${fmt(b.start)}–${fmt(b.end)}</span><span class="ds-cal-text">${b.html}</span></div>`).join("")}</div>`).join("");
+
+  const cal = document.createElement("div");
+  cal.className = "ds-cal-wrap column-page";
+  cal.innerHTML = `<p class="ds-cal-swipe">Swipe sideways for the other days →</p>
+    <div class="ds-cal-scroll"><div class="ds-cal" style="--ds-cal-days:${days.length};--ds-cal-hours:${span}">
+      <div></div>${heads}<div class="ds-cal-hours" aria-hidden="true">${hours}</div>${cols}</div></div>
+    <p class="ds-cal-key"><span><i class="lesson"></i>lecture</span><span><i class="school"></i>welcome and wrap-up</span><span><i class="meal"></i>meal or break</span><span><i class="out"></i>outdoors</span><span><i class="social"></i>social</span><span><i class="free"></i>arrival or free time</span></p>`;
+
+  table.parentNode.insertBefore(cal, table);
+  table.hidden = true;
+})();
+</script>

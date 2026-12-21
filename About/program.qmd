@@ -4,6 +4,9 @@ format: html
 date: 2024/04/10
 date-format: long
 date-modified: last-modified
+body-classes: ds-programme
+toc: false
+include-after-body: _programme_calendar.html
 editor: 
   markdown: 
     wrap: sentence

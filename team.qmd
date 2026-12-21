@@ -4,6 +4,7 @@ format: html
 date: 2024/04/10
 date-format: long
 date-modified: last-modified
+body-classes: ds-team
 editor: 
   markdown: 
     wrap: sentence
@@ -11,13 +12,12 @@ editor:
 
 ## Organising Team 🧑‍🚀
 
-### Franka Gaiser <img src="/photos/franka.jpg" align="right" width="120"/>
+### Franka Gaiser <img src="/photos/franka_hex.jpg" align="right" width="120"/>
 
--   PhD Student in Quantitative Ecology
--   🏦University of Bayreuth, Bayreuth, Germany
--   📬email: franka.gaiser(at)uni-bayreuth.de
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0003--2600--6603-509A8E.svg)](https://orcid.org/0009-0003-2600-6603)
--   [🔗personal website](https://www.spowi5.uni-bayreuth.de/en/team/Gaiser/index.php)
+-   Postdoctoral Researcher in Palaeoecology and Biogeography
+-   🏦Friedrich-Alexander University Erlangen-Nuremberg, Erlangen, Germany
+-   📬email: franka.gaiser(at)posteo.de
+-   [![ORCID](https://img.shields.io/badge/orcid-0009--0003--2600--6603-509A8E.svg)](https://orcid.org/0009-0003-2600-6603)
 
 ### Antonin Machač <img src="/photos/antonin-machac_orig.jpg" align="right" width="120"/>
 

@@ -4,55 +4,63 @@ project:
   pre-render: R/build_participant_script.R
   resources:
     - R/prepare_ds4eb.R
+    - photos/ds4eb_*.png
+    - photos/SSOQE_logo3.png # linked from the DS4EB organisation profile
 
 website:
   title: "Data Science for Ecology and Biodiversity"
-  
+
   page-footer:
     right: "This page is built by Ondřej Mottl with ❤️ and [Quarto](https://quarto.org/)."
-  
+
   site-url: https://ds4eb.github.io/
   repo-url: https://github.com/DS4EB/ds4eb.github.io
   repo-actions: source
-  
-  image: photos/SSOQE_logo3.png
-  favicon: photos/SSOQE_logo3.png
+
+  image: photos/ds4eb_hex_1024.png
+  image-alt: "DS4EB logo: the school's emblem in a dark hexagon"
+  favicon: photos/ds4eb_favicon_32.png
   back-to-top-navigation: true
-  
-  navbar:
-    title: DS4EB
+
+  # The left rail: petrol, with the hex mark, the {DS4EB} wordmark and the
+  # pages as R calls. On small screens it folds into a top bar with a toggle.
+  sidebar:
+    style: docked
+    logo: photos/ds4eb_hex_512.png
+    logo-alt: "DS4EB logo: home"
+    title: "[{]{.br}DS[4]{.a4}EB[}]{.br}"
+    header: "[Data Science for Ecology and Biodiversity]{.rail-name}"
     search: true
-    left:
-      - text: "About the Workshop 2027🎓"
-        menu:
-          - text: General Information📄
-            href: About/general_info.qmd
-          - text: Program📅
-            href: About/program.qmd
-          - text: Logistics🏕️
-            href: About/logistics_cz.qmd
-          - text: Registration📝
-            href: About/registration.qmd
-          - text: Pre-arrival technical setup🖥️
-            href: About/pre_workshop.qmd
-      - text: Meet the Team👥
+    contents:
+      - text: "home()"
+        href: index.qmd
+      - text: "team()"
         href: team.qmd
-      - text: "Previous runs🏃‍♂️"
-        menu:
-        - text: "2026"
-          href: Previous/2026/2026.qmd
-        - text: "2025"
-          href: Previous/2025/2025.qmd
-        - text: "2024"
-          href: Previous/2024/2024.qmd
-        
-    tools:
-      - icon: github
-        href: https://github.com/DS4EB/ds4eb.github.io
+      - section: "about 2027"
+        contents:
+          - text: "general_info()"
+            href: About/general_info.qmd
+          - text: "programme()"
+            href: About/program.qmd
+          - text: "logistics()"
+            href: About/logistics_cz.qmd
+          - text: "registration()"
+            href: About/registration.qmd
+          - text: "setup()"
+            href: About/pre_workshop.qmd
+      - section: "previous runs"
+        contents:
+          - text: "run(2026)"
+            href: Previous/2026/2026.qmd
+          - text: "run(2025)"
+            href: Previous/2025/2025.qmd
+          - text: "run(2024)"
+            href: Previous/2024/2024.qmd
+    footer: "[**13–18 September 2027**<br>Mariánské Lázně, Czech Republic]{.rail-when}"
 
 format:
   html:
-    theme: 
+    theme:
       - flatly
       - styles.scss
     toc: true
