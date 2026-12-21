@@ -1,0 +1,15 @@
+<script>
+// Group labels in the left rail ("# about 2027", "# previous runs") are
+// labels, not toggles: keep them out of the keyboard order and drop the
+// collapse behaviour, so Enter or Space cannot close a group
+document.addEventListener("DOMContentLoaded", function () {
+  document
+    .querySelectorAll("#quarto-sidebar .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle")
+    .forEach(function (label) {
+      label.setAttribute("tabindex", "-1");
+      label.removeAttribute("data-bs-toggle");
+      label.removeAttribute("aria-controls");
+      label.removeAttribute("aria-expanded");
+    });
+});
+</script>

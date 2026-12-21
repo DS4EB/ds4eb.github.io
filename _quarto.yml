@@ -44,6 +44,8 @@ website:
           - text: "programme()"
             href: About/program.qmd
           - text: "logistics()"
+            # The venue alternates yearly: logistics_cz.qmd (Czech years) or
+            # logistics_de.qmd (German years); the other page stays unlisted
             href: About/logistics_cz.qmd
           - text: "registration()"
             href: About/registration.qmd
@@ -66,4 +68,5 @@ format:
       - styles.scss
     toc: true
     toc-depth: 2
+    include-in-header: _rail_labels.html
 

@@ -17,14 +17,14 @@ editor:
 -   Postdoctoral Researcher in Palaeoecology and Biogeography
 -   🏦Friedrich-Alexander University Erlangen-Nuremberg, Erlangen, Germany
 -   📬email: franka.gaiser(at)posteo.de
--   [![ORCID](https://img.shields.io/badge/orcid-0009--0003--2600--6603-509A8E.svg)](https://orcid.org/0009-0003-2600-6603)
+-   [![ORCID](https://img.shields.io/badge/orcid-0009--0003--2600--6603-4FA3A0.svg)](https://orcid.org/0009-0003-2600-6603)
 
 ### Antonin Machač <img src="/photos/antonin-machac_orig.jpg" align="right" width="120"/>
 
 -   Leader of Research Group in Evolution and Biogeography
 -   🏦IMIC Czech Academy of Sciences, Prague, Czech Republic
 -   📬email: A.Machac(at)email.cz
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0001--6754--5038-509A8E.svg)](https://orcid.org/0000-0001-6754-5038)
+-   [![ORCID](https://img.shields.io/badge/orcid-0000--0001--6754--5038-4FA3A0.svg)](https://orcid.org/0000-0001-6754-5038)
 -   [🔗personal website](https://machac.weebly.com/)
 
 ### Ondřej Mottl <img src="/photos/Ondra.jpg" align="right" width="120"/>
@@ -32,7 +32,7 @@ editor:
 -   Assistant Professor for Plant Ecology
 -   🏦Department of Botany, Faculty of Science, Charles University, Prague, Czech Republic
 -   📬email: ondrej.mottl(at)gmail.com
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--9796--5081-509A8E.svg)](https://orcid.org/0000-0002-9796-5081)
+-   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--9796--5081-4FA3A0.svg)](https://orcid.org/0000-0002-9796-5081)
 -   [🔗personal website](https://ondrejmottl.github.io/)
 
 ### Manuel Steinbauer <img src="/photos/manuel.jpg" align="right" width="120"/>
@@ -40,7 +40,7 @@ editor:
 -   Professor for Sport Ecology
 -   🏦Bayreuth Center of Ecology and Environmental Research, University of Bayreuth, Bayreuth, Germany
 -   📬email: manuel.steinbauer(at)uni-bayreuth.de
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--7142--9272-509A8E.svg)](https://orcid.org/0000-0002-7142-9272)
+-   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--7142--9272-4FA3A0.svg)](https://orcid.org/0000-0002-7142-9272)
 -   [🔗personal website](https://www.spowi5.uni-bayreuth.de/en/team/steinbauer/index.php)
 
 ## Guest instructors 🧙
@@ -49,10 +49,10 @@ editor:
 
 -   Postdoctoral Fellow in Analytical Paleontology
 -   🏦University of Zurich, Zurich, Switzerland
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--2788--1173-509A8E.svg)](https://orcid.org/0000-0002-2788-1173)
+-   [![ORCID](https://img.shields.io/badge/orcid-0000--0002--2788--1173-4FA3A0.svg)](https://orcid.org/0000-0002-2788-1173)
 
 ### Anna Walentowitz <img src="/photos/Anna.jpg" align="right" width="120"/>
 
 -   Postdoctoral Fellow in Biogeography
 -   🏦University of Bayreuth, Bayreuth, Germany
--   [![ORCID](https://img.shields.io/badge/orcid-0000--0001--9720--9078-509A8E.svg)](https://orcid.org/0000-0001-9720-9078)
+-   [![ORCID](https://img.shields.io/badge/orcid-0000--0001--9720--9078-4FA3A0.svg)](https://orcid.org/0000-0001-9720-9078)
