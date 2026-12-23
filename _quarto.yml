@@ -69,4 +69,7 @@ format:
     toc: true
     toc-depth: 2
     include-in-header: _rail_labels.html
+    # Code colours: copied unchanged from the lecture template, which
+    #   generates it from colors.json; do not edit here
+    highlight-style: ds4eb-light.theme
 

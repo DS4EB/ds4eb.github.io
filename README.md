@@ -29,6 +29,7 @@ DS4EB 2027 takes place from 13 to 18 September 2027 in Mariánské Lázně, Czec
 - Keep links to internal pages relative and provide alternative text for meaningful images.
 - Edit shared visual tokens in the source SCSS and preserve the original school logo (`photos/SSOQE_logo3.png`).
 - Do not hand-edit files under `docs/`; they are rendered publication output.
+- `ds4eb-light.theme` (the code colours) is generated in the lecture template from its `colors.json`. Do not edit it here; copy it from the template's `Presentation/` folder when it changes. The `.github` brand check fails if the two copies differ.
 - The participant script `R/prepare_ds4eb.R` is generated. Edit its functions in `R/functions/` (one function per file); `R/build_participant_script.R` combines them into one self-contained script before every render (`pre-render` in `_quarto.yml`). The participant functions use base R only, because participants source the script in a fresh R session.
 
 ## 🛠️ Preview and render
